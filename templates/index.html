@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ app_name }} - Sample Data Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>{{ app_name }}</h1>
+            <p class="subtitle">Sample Data Dashboard</p>
+        </header>
+
+        <div class="stats">
+            <div class="stat-card">
+                <div class="stat-number">{{ posts|length }}</div>
+                <div class="stat-label">Posts</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">{{ users|length }}</div>
+                <div class="stat-label">Users</div>
+            </div>
+        </div>
+
+        <section class="posts-section">
+            <h2>Recent Posts</h2>
+            <div class="posts-grid">
+                
+            </div>
+        </section>
+
+        <section class="users-section">
+            <h2>Users</h2>
+            <div class="users-grid">
+                
+            </div>
+        </section>
+
+        <footer>
+            <p>Data sourced from <a href="https://jsonplaceholder.typicode.com" target="_blank">JSONPlaceholder</a></p>
+            <p class="footer-note">Built with Flask • Containerized with Docker</p>
+        </footer>
+    </div>
+</body>
+</html>
+

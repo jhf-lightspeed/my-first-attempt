@@ -1,0 +1,49 @@
+name: Build and Push Container Image
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  build-and-push:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up image tag
+        id: image-tag
+        run: |
+          if [ "" = "pull_request" ]; then
+            echo "tag=pr-" >> $GITHUB_OUTPUT
+          elif [ "" = "refs/heads/main" ]; then
+            echo "tag=latest" >> $GITHUB_OUTPUT
+          else
+            echo "tag=-" >> $GITHUB_OUTPUT
+          fi
+          echo "sha-tag=" >> $GITHUB_OUTPUT
+
+      - name: Build container image with Buildah
+        uses: redhat-actions/buildah-build@v2
+        with:
+          image: my-first-attempt
+          tags: NaN NaN
+          containerfiles: |
+            ./Dockerfile
+
+      - name: Push container image to Quay.io
+        if: github.event_name != 'pull_request'
+        uses: redhat-actions/push-to-registry@v2
+        with:
+          image: quay.io/jfalkner1/app
+          tags: NaN NaN
+          username: 
+          password: 
+          registry: quay.io
